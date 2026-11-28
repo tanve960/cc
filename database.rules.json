@@ -1,0 +1,82 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "orders": {
+      "$orderId": {
+        ".read": "auth != null && auth.uid === 'REPLACE_WITH_ADMIN_UID'",
+        ".write": "(auth != null && auth.uid === 'REPLACE_WITH_ADMIN_UID') || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['id', 'orderNumber', 'customerName', 'phone', 'paymentMethod', 'paymentStatus', 'items', 'total', 'status', 'createdAt', 'dateKey'])",
+        "id": {
+          ".validate": "newData.isString()"
+        },
+        "orderNumber": {
+          ".validate": "newData.isString()"
+        },
+        "customerName": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().matches(/^[6-9][0-9]{9}$/)"
+        },
+        "paymentMethod": {
+          ".validate": "newData.val() === 'Cash' || newData.val() === 'PhonePe'"
+        },
+        "paymentStatus": {
+          ".validate": "newData.isString()"
+        },
+        "items": {
+          ".validate": "newData.hasChildren()",
+          "$itemId": {
+            ".validate": "newData.hasChildren(['name', 'price', 'qty'])",
+            "name": {
+              ".validate": "newData.isString()"
+            },
+            "price": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "qty": {
+              ".validate": "newData.isNumber() && newData.val() >= 1"
+            },
+            "type": {
+              ".validate": "newData.isString()"
+            },
+            "category": {
+              ".validate": "newData.isString()"
+            }
+          }
+        },
+        "total": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "status": {
+          ".validate": "newData.isString()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "dateKey": {
+          ".validate": "newData.isString()"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "orderType": {
+          ".validate": "newData.isString()"
+        },
+        "tableNumber": {
+          ".validate": "newData.isString()"
+        },
+        "note": {
+          ".validate": "newData.isString()"
+        },
+        "hasVeg": {
+          ".validate": "newData.isBoolean()"
+        },
+        "hasNonVeg": {
+          ".validate": "newData.isBoolean()"
+        }
+      }
+    }
+  }
+}
